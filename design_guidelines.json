@@ -1,0 +1,79 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 4: Swiss & High-Contrast",
+  "colors": {
+    "background": "#F4F4F5",
+    "surface": "#FFFFFF",
+    "text": {
+      "primary": "#09090B",
+      "secondary": "#52525B",
+      "inverse": "#FFFFFF"
+    },
+    "primary": "#0047AB",
+    "primary_hover": "#003380",
+    "danger": "#E11D48",
+    "danger_hover": "#BE123C",
+    "success": "#16A34A",
+    "border": "#09090B"
+  },
+  "typography": {
+    "heading_font": "Cabinet Grotesk",
+    "body_font": "IBM Plex Sans",
+    "scales": {
+      "h1": "text-4xl sm:text-5xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base sm:text-lg leading-relaxed",
+      "small": "text-sm tracking-wide font-medium uppercase"
+    }
+  },
+  "spacing_and_layout": {
+    "global_padding": "p-4 sm:p-8 md:p-12",
+    "grid_strategy": "bento-style asymmetric grid with hard borders",
+    "gap": "gap-6 md:gap-8",
+    "container": "max-w-7xl mx-auto"
+  },
+  "surfaces_and_borders": {
+    "cards": "bg-white border-2 border-[#09090B] shadow-[4px_4px_0px_0px_#09090B] p-6 sm:p-8 transition-all",
+    "inputs": "bg-white border-2 border-[#09090B] focus:ring-4 focus:ring-[#0047AB]/30 focus:outline-none",
+    "buttons": "border-2 border-[#09090B] font-bold uppercase tracking-wider transition-transform active:translate-y-1 active:shadow-[0px_0px_0px_0px_#09090B] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_#09090B]"
+  },
+  "components": {
+    "header": "Sticky nav, solid white background, 2px bottom border. Large stark text logo. z-50.",
+    "upload_zone": "Dashed 2px border (border-[#09090B]), hover:bg-[#F4F4F5] hover:border-solid. Massive focus area, clear iconography. High-contrast drag/drop state.",
+    "translation_output": "Huge text area, text-2xl or larger for extreme legibility. High-legibility body font (IBM Plex Sans).",
+    "confidence_indicator": "High contrast pill or badge. Solid background with stark contrasting text (Green for high, Yellow for medium, Red for low) + thick 2px border.",
+    "history_list": "List of previous translations. Striped table or bento list items, harsh 2px borders separating items."
+  },
+  "interactions": {
+    "hover": "Translate Y up by 2px, expand hard shadow.",
+    "focus": "4px solid outline in #0047AB with 2px offset. (Keyboard navigation is critical).",
+    "transitions": "Fast, precise (duration-150 ease-out)."
+  },
+  "accessibility": {
+    "contrast": "All text > 4.5:1. Primary accents are WCAG AAA compliant.",
+    "focus_management": "Visible custom focus rings on all interactive elements.",
+    "aria": "Use aria-live regions for translation output and loading states.",
+    "test_ids": "Ensure all interactive elements have descriptive data-testid attributes."
+  },
+  "icons_library": "lucide-react",
+  "media": {
+    "hero_background": {
+      "url": "https://images.pexels.com/photos/7695373/pexels-photo-7695373.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Hands reading a braille book on a wooden table, emphasizing touch and sensory experience. Use as a subtle, low-opacity background or hero image overlay."
+    },
+    "placeholder_braille": {
+      "url": "https://images.unsplash.com/photo-1660839061462-c9c8ceecb33d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwxfHxicmFpbGxlJTIwdGV4dCUyMG1hY3JvfGVufDB8fHx8MTc4MDMwNjM4OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Macro shot of braille text, can be used for the empty state of the upload zone or illustrative examples."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use JavaScript (.js) instead of TypeScript (.tsx).",
+    "Strictly follow the Neo-Brutalist Swiss high-contrast aesthetic: 2px hard borders, hard shadows, sharp corners.",
+    "Use Cabinet Grotesk for headings and IBM Plex Sans for body text. Add these fonts via Google Fonts or standard imports.",
+    "Make the translation output extremely legible (large font size, high contrast).",
+    "Include a prominent text-to-speech button next to the translation output.",
+    "Ensure the layout is split on desktop (Input left, Output right) to form a highly functional Control Room layout.",
+    "All interactive elements MUST have visible focus states (e.g. outline-4 outline-offset-2) for accessibility."
+  ]
+}
