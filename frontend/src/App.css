@@ -1,34 +1,165 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&family=Bricolage+Grotesque:wght@600;800;900&display=swap');
+
+:root {
+  --bg: #F4F4F5;
+  --surface: #FFFFFF;
+  --ink: #09090B;
+  --ink-soft: #52525B;
+  --accent: #0047AB;
+  --accent-dark: #003380;
+  --danger: #E11D48;
+  --success: #16A34A;
+  --warn: #EAB308;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.font-display {
+  font-family: 'Bricolage Grotesque', 'Cabinet Grotesk', sans-serif;
+  letter-spacing: -0.02em;
 }
 
-.App-link {
-    color: #61dafb;
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.brut-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 0 var(--ink);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.brut-card.hoverable:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+
+.brut-btn {
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.75rem 1.25rem;
+  box-shadow: 4px 4px 0 0 var(--ink);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out, background 120ms;
+  cursor: pointer;
+}
+.brut-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+.brut-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--ink);
+}
+.brut-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+.brut-btn.primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+.brut-btn.accent {
+  background: var(--accent);
+  color: var(--surface);
+}
+.brut-btn:focus-visible {
+  outline: 4px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.brut-dropzone {
+  border: 2px dashed var(--ink);
+  background: var(--surface);
+  transition: background 120ms, border-style 120ms;
+}
+.brut-dropzone.dragging,
+.brut-dropzone:hover {
+  background: #FAFAFA;
+  border-style: solid;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--surface);
+}
+.pill.success { background: #DCFCE7; }
+.pill.warn    { background: #FEF9C3; }
+.pill.danger  { background: #FFE4E6; }
+.pill.info    { background: #DBEAFE; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(9,9,11,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9,9,11,0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(0.55); opacity: 0.4; }
+}
+.dot-loader span {
+  display: inline-block;
+  width: 10px; height: 10px;
+  margin: 0 3px;
+  background: var(--ink);
+  border-radius: 999px;
+  animation: pulseDot 1s infinite ease-in-out;
+}
+.dot-loader span:nth-child(2) { animation-delay: 0.15s; }
+.dot-loader span:nth-child(3) { animation-delay: 0.3s; }
+.dot-loader span:nth-child(4) { animation-delay: 0.45s; }
+.dot-loader span:nth-child(5) { animation-delay: 0.6s; }
+.dot-loader span:nth-child(6) { animation-delay: 0.75s; }
+
+/* large braille decorative cell */
+.braille-cell {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6px;
+  width: 60px; height: 86px;
+}
+.braille-cell i {
+  width: 100%; aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--ink);
+  display: block;
+}
+.braille-cell i.off { background: transparent; border: 2px solid var(--ink); }
+
+/* output text */
+.translation-output {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(1.5rem, 3.6vw, 2.4rem);
+  line-height: 1.35;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.muted { color: var(--ink-soft); }
+
+a, button { outline-offset: 3px; }
+a:focus-visible, button:focus-visible {
+  outline: 4px solid var(--accent);
 }
